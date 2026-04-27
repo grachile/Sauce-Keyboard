@@ -1,0 +1,208 @@
+meta:
+  engine: 4.1.0
+  
+units:
+  kx: cx #18mm
+  ky: cy #17mm
+  px: kx+6
+  py: ky+6
+  sx : kx+1
+  sy : ky+1
+  dx: 4
+  dy: 4
+  screwSize: 1.5
+  standoffSize: 2.5
+  led_pos_x: 0 # Led X position relative to the switch center
+  led_pos_y: -4.75 # Led Y position relative to the switch center
+  led_rotation: 180 # Led rotation
+  via_size: 0.56 # JLCPCB min 0.56 | KiCad default 0.8
+  via_drill: 0.3 # JLCPCB min 0.3 | KiCad default 0.4
+  pwr_trace_width: 0.25
+  gnd_trace_width: 0.25
+  signal_trace_width: 0.15
+
+points:
+  zones:
+    pinky_ext:
+      anchor:
+        shift: [16-kx/3,7]
+        rotate: 30
+      key:
+        padding: sy 
+      columns:
+        outer_lft:
+      rows:
+        down:
+        up:
+    
+    left_core:
+      anchor:
+        orient: 0
+        shift: [0,3*sy]
+        rotate: 0 
+      key: 
+        padding: sy
+        spread: sx 
+      columns: 
+        outer_lft:
+          rows.num.skip: true
+        inner_lft:
+          rows.num.skip: true
+        ring:
+          rows:
+            num.skip: true
+            up.skip: true
+          key.stagger: 4
+      rows:
+        middle:
+        up:
+        num:
+
+    main_core:
+      anchor: 
+        shift: [1,sy]
+      key:
+        padding : sy 
+        spread: sx 
+      columns: 
+        outer_lft:
+          rows:
+            up.skip: true
+            middle.skip: true
+            down.skip: true
+            bottom.skip: true
+        inner_lft:
+          rows:
+            up.skip: true
+            middle.skip: true
+            bottom.skip: true
+        ring:
+          rows.middle.skip: true
+          key.stagger: 4
+        middle:
+          rows.bottom.skip: true
+          key.stagger: -5
+        index:
+          rows:
+            middle.skip: true
+            down.skip: true
+          key.stagger: 6
+        inner_rgt:
+          rows:
+            middle.skip: true
+            down.skip: true
+            bottom.skip: true
+      rows:
+        bottom:
+        down:
+        middle:
+        up:
+        num:
+    
+    index_up:
+      anchor: 
+        shift: [4*sx+6,3*sy+5]
+      key: 
+        spread: sx
+      columns:
+        index:
+        inner_rgt:
+      rows: 
+        middle:
+    
+    index_down:
+      anchor:
+        shift: [4*sx+4, 2*sy+5]
+      key:
+        spread: sx
+      columns:
+        index:
+        inner_rgt:
+        outer_rgt:
+      rows:
+        down:
+
+    space:
+      anchor:
+        shift: [5*sx+1,11]
+        rotate: -20
+      columns:
+        inner_rgt:
+      rows:
+        bottom:
+    
+    thumb_ext:
+      anchor:
+        shift: [6*sx+3,4]
+        rotate: -32
+      key:
+        spread: sx
+        padding: sy
+      columns: 
+        lft:
+        rgt:
+      rows:
+        down:
+        up:
+
+outlines:
+  raw:
+    - what: rectangle
+      where: true
+      size: [px,py]
+  keys: 
+    - what: rectangle
+      where: true
+      size: [kx,ky]
+
+  board:
+    - what: polygon
+      operation: stack 
+      points:
+        - ref: thumb_ext_rgt_down
+          shift: [0.5px,-0.5py]
+        - ref: thumb_ext_lft_down
+          shift: [0,-0.5py]
+        - ref: space_inner_rgt_bottom
+          shift: [0,-0.5py]
+        - ref: main_core_index_bottom
+          shift: [0, -py]
+        - ref: main_core_ring_bottom
+          shift: [0, -py]
+        - ref: pinky_ext_outer_lft_down
+          shift: [0,-0.5py]
+        - ref: pinky_ext_outer_lft_down
+          shift: [-0.5px,-0.5py]
+        - ref: pinky_ext_outer_lft_down
+          shift: [-0.5px,0]
+        - ref: pinky_ext_outer_lft_up
+          shift: [-0.5px,0.5py]
+        - ref: left_core_outer_lft_middle
+          shift: [-0.5px,0]
+        - ref: main_core_outer_lft_num
+          shift: [-0.5px,0.5py]
+        - ref: main_core_inner_lft_num
+          shift: [0,0.5py]
+        - ref: main_core_ring_num
+          shift: [-0.5px,0.5py]
+        - ref: main_core_ring_num
+          shift: [0.5px,0.5py]
+        - ref: main_core_index_num 
+          shift: [-0.5px,0.5py]
+        - ref: main_core_inner_rgt_num
+          shift: [0,0.5py]
+        - ref: main_core_inner_rgt_num
+          shift: [0.5px,0.5py]
+        - ref: main_core_inner_rgt_num
+          shift: [2.4px,0.5py]
+        - ref: main_core_inner_rgt_num
+          shift: [2.4px,-3py]
+        - ref: thumb_ext_rgt_up
+          shift: [0.5px,0.5py]
+      fillet: 6
+    
+  combo:
+    - name: board
+    - operation: subtract
+      name: keys
+
